@@ -37,8 +37,10 @@ comments: true
 
 ### Inside a section
 
-- Open each `##` with one or two sentences that frame the question the section answers, then the detail. Write it as the question the reader would actually ask, ideally one I got wrong first ("The first question is the one I had wrong for longest: where does the conversation *live*?").
+- Open each `##` with the section's point, stated directly in one or two sentences, then the detail. No rhetorical set-up such as "The question for this part is..." or "The honest answer is...".
 - Use a **running example** for the whole post, introduced in bold in the intro or first section ("As the use case, I picked **NYC taxi fare prediction**").
+- **Carry one concrete example end to end.** Pick one small, real artifact and follow it through every stage (in "Case Closed by Schema", lead 63 NW goes from photo to Markdown to extraction to figure). Use the real data, never a placeholder such as "First paragraph of the lead...".
+- **Purpose before numbers.** Say what a stage or component is *for*, and keep a number only when it supports that purpose.
 - For a sequence of steps or stages, use a numbered list with a bold label ending in a period: `1. **Fully local.** Code and data on the laptop.`
 - To split a long section without another heading, start paragraphs with a bold lead-in: `**Feature engineering.** For each day ...`
 - End major sections on the practical consequence: "My default for anyone working on a laptop: ...", or "The practical consequence: **write error messages for the model, not for yourself.**".
@@ -56,7 +58,11 @@ comments: true
 - Address the reader as "you" when giving advice.
 - Concrete before abstract. Show the example, then name the idea.
 - Be honest about limits: say what was and was not verified or run ("Everything shown ran end to end on Free Edition in October 2026", "I have not run every starter snippet myself"). Say when a snippet is simplified from the real code.
-- Plain words, short paragraphs. Expand an acronym on first use: "single-page application (SPA)".
+- Caveats only when they change a conclusion. Keep a limit that changes what the reader should take away ("one call wins, *here*", "the checks had nothing to remove this time"); leave out a flawed check or side issue that does not change the result.
+- State design decisions as intentions, affirmatively: "I designed it in two modes", "I chose X because...". Never hedge about your own choices ("it turns out to be a good test bed", "I expected... and that is not quite what happens", "this surprised me once I wrote it out"), and never call a part of your own work "boring".
+- Credit tools and AI help accurately. Say which steps an LLM or assistant did ("Claude read the photos", "a gold set prepared with help from Claude"), and do not imply a person did them.
+- Write in a narrative flow. Join related facts into one sentence that reads aloud naturally; avoid both strings of terse clauses ("A governess has been kidnapped. The clues are spread... The witnesses lie.") and long sentences broken up by many asides. The intro of "Case Closed by Schema" is the reference for rhythm. Keep paragraphs short. Expand an acronym on first use: "single-page application (SPA)".
+- Write for a reader who has not seen the repo. Leave out internal milestone names (M0, M1), internal terms (say "source", not "unit", and define it once), class names, mechanics that do not matter to the point, and details of the running example the reader cannot know yet.
 - Bold key terms on first use; use italics for light emphasis (*see*, *lightest*).
 - Use `>` blockquotes for the one rule or definition worth remembering, at most one or two per post.
 - British spelling (organised, behaviour, recognise).
@@ -70,7 +76,8 @@ For posts that open up a mechanism (a library, a protocol, an algorithm), the ai
 - **Plain names over jargon, with the reason.** When my word beats the official one, say both and why: "I call this list the **transcript**. The API docs call it the conversation history, which is accurate but undersells it."
 - **Play computer.** Push one real input through the code and show the actual value after each step (`'4.7'` becomes `Decimal('4.7')`, `"*"` becomes `Operation.MULTIPLY`). Real values, not placeholders.
 - **Say what it is not.** Strip the mystery out loud: "That is the whole trick.", "Chaining is not a feature in the code. It is the model being handed a longer transcript each time."
-- **Name the surprise.** Flag the parts that changed my mind or are easy to miss: "Three things about this menu surprised me.", "This is the stage that changed my mental model."
+- **Name the surprise, in results only.** Flag findings that changed my mind or are easy to miss: "Three things about this menu surprised me.", "This is the stage that changed my mental model." Keep surprise for what was measured or observed, never for choices I made myself; those are stated as intentions (see [Tone](#tone)).
+- **Show how a metric is computed.** Before a results table, work one metric through from its real counts ("64 of 77 predicted entities match, so $$P = 64/77 = 0.83$$"), so the reader can rebuild the rest of the table.
 - **Break it on purpose.** Show what happens with bad input, ideally as a table of inputs and what comes back, then one real run where the failure is recovered.
 - **Show real traces, with provenance.** Say which model or version, the date, how the traces were captured, and how cuts are marked ("`...` or `…` marks text I cut").
 - **Costs where they arise.** Mention a cost or limit in the section that causes it (token growth in the transcript section, the round cap in the loop section), not in a caveats section at the end.
@@ -78,8 +85,8 @@ For posts that open up a mechanism (a library, a protocol, an algorithm), the ai
 
 ## Punctuation
 
-- **No em-dashes.** Do not use `—` (or ` — `). Rewrite with a comma, colon, period, or parentheses instead.
-- Prefer commas and periods over long chained clauses.
+- **No em-dashes.** Do not use `—` (or ` — `). Rewrite with a comma, colon, period, or parentheses instead. If a real trace or data value contains one, pick a different example rather than altering the trace.
+- Balance clauses: neither a chain of short fragments nor one long sentence with many asides (see the narrative-flow rule in [Tone](#tone)).
 - A colon to introduce a list, table or punchline: "The shape of the fix is always the same: ...".
 
 ## Figures
@@ -97,10 +104,29 @@ or `<img src="/assets/blog/YYYY-MM-DD/name.png" alt="Describe the image" />` for
 - The caption says what to notice, not only what it is, and can run two or three sentences.
 - After the figure, a paragraph points out what is easy to miss ("Two things in this map are easy to miss. First, ...").
 
+Choose the figure's source by what it shows:
+
+- **Screenshots of the real app** for anything with a UI (a graph view, a map, a timeline, a chat panel), cropped to the part that matters. If the post describes a feature, show it.
+- **SVG drawn in code** for diagrams: pipelines, schemas, prompt layouts, data flow. Use the real ids and values of the running example inside the diagram.
+- **A composed photo figure** for source material (photos rotated upright, cropped and laid out in a grid with captions), generated by a script.
+- **Charts** follow the dataviz rules: one axis, a palette run through the validator, and a value label on every bar so identity never rests on colour alone.
+
+Number figures in reading order, and renumber the files (`figNN-...`) when you insert one. Generate every figure with a script kept in the project repo, so it can be redrawn when the data changes.
+
+### Video
+
+Embed a video in the intro with a responsive YouTube iframe (the video uploaded as unlisted is fine). Put any spoiler or content warning in the sentence just before it:
+
+```html
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5em 0;">
+  <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Short title" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+```
+
 ## Math, code, tables
 
 - Math: `$$...$$` for both inline and block (kramdown).
-- Code: fenced blocks with a language tag. Prefer real, runnable code over pseudocode. Use inline code for identifiers, file names and commands (`build_features`, `/docs`, `pip`).
+- Code: fenced blocks with a language tag. Explain the idea in words first, and show code only when it carries something prose cannot: a schema, a real input and output, a prompt. Leave out implementation detail the reader does not need to follow the idea. When you do show code, prefer the real code over pseudocode, and say when it is trimmed. Use inline code for identifiers, file names and commands (`build_features`, `/docs`, `pip`).
 - Tables for comparisons and lookups, with a short lead-in sentence ending in a colon, and a paragraph after that draws the conclusion.
 
 ## References
@@ -121,6 +147,10 @@ or `<img src="/assets/blog/YYYY-MM-DD/name.png" alt="Describe the image" />` for
 - [ ] Every term or analogy word is defined once and used the same way throughout.
 - [ ] Traces and outputs say where they came from (model or version, date) and how cuts are marked.
 - [ ] No trailing references list; post ends on the Summary or Closing Thought.
+- [ ] No internal jargon or milestone names; every term a newcomer meets is defined once.
+- [ ] Design choices are stated as intentions; no hedging openers or rhetorical set-ups.
+- [ ] Every step done by an LLM or assistant is credited.
+- [ ] Figures are numbered in reading order, file names match their numbers, and every UI feature the post describes has a screenshot.
 
 ## Skeleton
 
@@ -138,6 +168,8 @@ comments: true
 A concrete scene or problem that made me write this. Why it matters to someone who does what I do.
 
 What changed, or what most explanations skip, and what this post offers instead.
+
+<!-- Optional: a demo video, with any spoiler warning in the sentence before it (snippet under Figures > Video). -->
 
 This post walks through it in three moves. First, ... Second, ... Last, ... You only need X and Y; no Z background is assumed. The code is on [GitHub](https://github.com/hovinh/REPO).
 

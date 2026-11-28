@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3d3a35"/>
+    </marker>
+    <style>
+      .t { font-size: 12.5px; fill: #24211d; }
+      .s { font-size: 11px; fill: #6b6257; }
+      .h { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; font-weight: bold; fill: #24211d; }
+      .bar { stroke: #ffffff; stroke-width: 1; }
+      .lead { stroke: #a39a8e; stroke-width: 1; fill: none; }
+      .box { fill: #fbf8f2; stroke: #3d3a35; stroke-width: 1.3; }
+      .flow { stroke: #3d3a35; stroke-width: 1.4; fill: none; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #5c554b; }
+    </style>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+
+  <!-- column headings -->
+  <text class="h" x="40" y="30">What the model is given</text>
+  <text class="h" x="640" y="30">What happens to its answer</text>
+
+  <!-- scale: 320 px = 50k tokens; bars bottom at y=400 -->
+  <!-- Ask bar (34.7k tokens) -->
+  <g>
+    <rect class="bar" x="40" y="396" width="80" height="4" fill="#3d3a35"/>
+    <rect class="bar" x="40" y="261" width="80" height="135" fill="#c9a96a"/>
+    <rect class="bar" x="40" y="177" width="80" height="84" fill="#7fa3bf"/>
+    <rect class="bar" x="40" y="173" width="80" height="4" fill="#b7791f"/>
+    <text class="t" x="80" y="420" text-anchor="middle" style="font-weight:bold">Ask</text>
+    <text class="s" x="80" y="434" text-anchor="middle">≈ 35k tokens</text>
+  </g>
+  <!-- Deduce bar (~50k tokens) -->
+  <g>
+    <rect class="bar" x="140" y="396" width="80" height="4" fill="#3d3a35"/>
+    <rect class="bar" x="140" y="261" width="80" height="135" fill="#c9a96a"/>
+    <rect class="bar" x="140" y="177" width="80" height="84" fill="#7fa3bf"/>
+    <rect class="bar" x="140" y="172" width="80" height="5" fill="#b7791f"/>
+    <rect class="bar" x="140" y="76" width="80" height="96" fill="#b5576b"/>
+    <text class="t" x="180" y="420" text-anchor="middle" style="font-weight:bold">Deduce</text>
+    <text class="s" x="180" y="434" text-anchor="middle">≈ 50k tokens</text>
+  </g>
+
+  <!-- labels -->
+  <path class="lead" d="M222,124 L246,124"/>
+  <text class="t" x="252" y="114">Graph digest (Deduce only), ≈ 15k</text>
+  <text class="s" x="252" y="129">every event with its status and one description</text>
+  <text class="s" x="252" y="143">per source; claims about unknown actors;</text>
+  <text class="s" x="252" y="157">merge proposals still awaiting review</text>
+
+  <path class="lead" d="M222,175 L246,184"/>
+  <text class="t" x="252" y="188">Rules, ≈ 300 tokens</text>
+
+  <path class="lead" d="M222,219 L246,219"/>
+  <text class="t" x="252" y="214">Entity list, ≈ 13k: 697 lines of</text>
+  <text class="mono" x="252" y="230">id | name | also: aliases</text>
+
+  <path class="lead" d="M222,328 L246,328"/>
+  <text class="t" x="252" y="314">Every paragraph, ≈ 21k: 389 lines</text>
+  <text class="t" x="252" y="330">from 76 sources, each starting</text>
+  <text class="mono" x="252" y="346">[63 NW#p1] An old man ...</text>
+
+  <path class="lead" d="M222,398 L246,398"/>
+  <text class="t" x="252" y="394">Last 4 turns, then the question</text>
+
+  <!-- flow on the right -->
+  <path class="flow" d="M228,66 L560,66 L560,79 L578,79" marker-end="url(#a)"/>
+  <text class="s" x="300" y="60">the whole prompt, in one call</text>
+
+  <g transform="translate(580,50)">
+    <rect class="box" width="350" height="58" rx="6"/>
+    <text class="t" x="14" y="24" style="font-weight:bold">LLM, structured output</text>
+    <text class="s" x="14" y="43">one call, gpt-6.2-sol; no retrieval, the whole case fits</text>
+  </g>
+  <path class="flow" d="M755,108 L755,128" marker-end="url(#a)"/>
+  <g transform="translate(580,130)">
+    <rect class="box" width="350" height="74" rx="6"/>
+    <text class="t" x="14" y="24" style="font-weight:bold">Raw answer</text>
+    <text class="mono" x="14" y="44">[[person:kenneth_train|Kenneth Train]] says</text>
+    <text class="s" x="14" y="62">paragraphs with citations; sources with quotes</text>
+  </g>
+  <path class="flow" d="M755,204 L755,224" marker-end="url(#a)"/>
+  <g transform="translate(580,226)">
+    <rect class="box" width="350" height="96" rx="6" style="fill:#f6ece4"/>
+    <text class="t" x="14" y="24" style="font-weight:bold">Server checks against the graph</text>
+    <text class="s" x="14" y="44">each [[id]] is in the entity list, else unlinked</text>
+    <text class="s" x="14" y="62">each citation is a paragraph id it was given, else dropped</text>
+    <text class="s" x="14" y="80">each quote occurs in that paragraph, else replaced</text>
+  </g>
+  <path class="flow" d="M755,322 L755,342" marker-end="url(#a)"/>
+  <g transform="translate(580,344)">
+    <rect class="box" width="350" height="58" rx="6"/>
+    <text class="t" x="14" y="24" style="font-weight:bold">The app</text>
+    <text class="s" x="14" y="43">names link to nodes and light up; numbered sources</text>
+  </g>
+</svg>

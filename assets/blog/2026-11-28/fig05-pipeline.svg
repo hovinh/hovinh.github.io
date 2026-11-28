@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b6257"/>
+    </marker>
+    <style>
+      .stage { fill: #fbf8f2; stroke: #3d3a35; stroke-width: 1.4; }
+      .num { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11.5px; fill: #8a8175; letter-spacing: 1px; }
+      .title { font-size: 17px; fill: #24211d; font-weight: bold; }
+      .sub { font-size: 12.5px; fill: #4a453e; }
+      .art { font-family: Consolas, 'Courier New', monospace; font-size: 11.5px; fill: #5c554b; }
+      .tag { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10.5px; font-weight: bold; letter-spacing: 0.6px; fill: #ffffff; }
+      .legend { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; fill: #3d3a35; }
+      .flow { stroke: #6b6257; stroke-width: 1.4; fill: none; }
+      .loop { stroke: #7a4f9e; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+      .looptext { font-size: 11.5px; fill: #7a4f9e; font-style: italic; }
+    </style>
+  </defs>
+
+  <rect width="960" height="330" fill="#ffffff"/>
+
+  <!-- legend -->
+  <g transform="translate(24,22)">
+    <rect width="12" height="12" rx="2" fill="#b7791f"/><text class="legend" x="18" y="10">Human</text>
+    <rect x="80" width="12" height="12" rx="2" fill="#41607a"/><text class="legend" x="98" y="10">Deterministic code</text>
+    <rect x="228" width="12" height="12" rx="2" fill="#7a4f9e"/><text class="legend" x="246" y="10">LLM</text>
+  </g>
+
+  <!-- stage boxes: x = 24 + i*186, width 162 -->
+  <!-- 1 Digitise -->
+  <g transform="translate(24,56)">
+    <rect class="stage" width="162" height="150" rx="6"/>
+    <rect x="10" y="10" width="42" height="18" rx="3" fill="#7a4f9e"/><text class="tag" x="17" y="23">LLM</text>
+    <text class="num" x="12" y="50">STAGE 1</text>
+    <text class="title" x="12" y="72">Digitise</text>
+    <text class="sub" x="12" y="94">Claude reads the</text>
+    <text class="sub" x="12" y="110">photos into a fixed</text>
+    <text class="sub" x="12" y="126">Markdown structure</text>
+    <text class="sub" x="12" y="142">a parser can read</text>
+  </g>
+  <!-- 2 Schema + gold -->
+  <g transform="translate(210,56)">
+    <rect class="stage" width="162" height="150" rx="6"/>
+    <rect x="10" y="10" width="62" height="18" rx="3" fill="#b7791f"/><text class="tag" x="17" y="23">HUMAN</text>
+    <text class="num" x="12" y="50">STAGE 2</text>
+    <text class="title" x="12" y="72">Schema + gold</text>
+    <text class="sub" x="12" y="94">The ontology, paragraph</text>
+    <text class="sub" x="12" y="110">ids, annotation rules,</text>
+    <text class="sub" x="12" y="126">4 units annotated</text>
+    <text class="sub" x="12" y="142">by hand</text>
+  </g>
+  <!-- 3 Backbone -->
+  <g transform="translate(396,56)">
+    <rect class="stage" width="162" height="150" rx="6"/>
+    <rect x="10" y="10" width="54" height="18" rx="3" fill="#41607a"/><text class="tag" x="17" y="23">CODE</text>
+    <text class="num" x="12" y="50">STAGE 3</text>
+    <text class="title" x="12" y="72">Backbone</text>
+    <text class="sub" x="12" y="94">Sources, paragraphs,</text>
+    <text class="sub" x="12" y="110">leads, addresses;</text>
+    <text class="sub" x="12" y="126">strict checks stop</text>
+    <text class="sub" x="12" y="142">the build</text>
+  </g>
+  <!-- 4 Extraction -->
+  <g transform="translate(582,56)">
+    <rect class="stage" width="162" height="150" rx="6"/>
+    <rect x="10" y="10" width="42" height="18" rx="3" fill="#7a4f9e"/><text class="tag" x="17" y="23">LLM</text>
+    <rect x="56" y="10" width="54" height="18" rx="3" fill="#41607a"/><text class="tag" x="63" y="23">CODE</text>
+    <text class="num" x="12" y="50">STAGE 4</text>
+    <text class="title" x="12" y="72">Extraction</text>
+    <text class="sub" x="12" y="94">One structured call</text>
+    <text class="sub" x="12" y="110">per unit (76); quotes</text>
+    <text class="sub" x="12" y="126">checked, scored</text>
+    <text class="sub" x="12" y="142">against gold</text>
+  </g>
+  <!-- 5 Resolution -->
+  <g transform="translate(768,56)">
+    <rect class="stage" width="168" height="150" rx="6"/>
+    <rect x="10" y="10" width="44" height="18" rx="3" fill="#41607a"/><text class="tag" x="15" y="23">CODE</text>
+    <rect x="58" y="10" width="34" height="18" rx="3" fill="#7a4f9e"/><text class="tag" x="64" y="23">LLM</text>
+    <rect x="96" y="10" width="54" height="18" rx="3" fill="#b7791f"/><text class="tag" x="101" y="23">HUMAN</text>
+    <text class="num" x="12" y="50">STAGE 5</text>
+    <text class="title" x="12" y="72">Resolution</text>
+    <text class="sub" x="12" y="94">LLM proposes merges,</text>
+    <text class="sub" x="12" y="110">a person accepts or</text>
+    <text class="sub" x="12" y="126">rejects, the build</text>
+    <text class="sub" x="12" y="142">applies accepted only</text>
+  </g>
+
+  <!-- arrows between stages -->
+  <path class="flow" d="M186,131 L208,131" marker-end="url(#arrow)"/>
+  <path class="flow" d="M372,131 L394,131" marker-end="url(#arrow)"/>
+  <path class="flow" d="M558,131 L580,131" marker-end="url(#arrow)"/>
+  <path class="flow" d="M744,131 L766,131" marker-end="url(#arrow)"/>
+
+  <!-- artefacts -->
+  <text class="art" x="30" y="232">casebook.md, map.json</text>
+  <text class="art" x="216" y="232">ontology.py, gold set</text>
+  <text class="art" x="402" y="232">backbone.json</text>
+  <text class="art" x="588" y="232">extractions/*.json</text>
+  <text class="art" x="774" y="232">nodes.json, edges.json</text>
+
+  <!-- feedback loops, as notes under the artefacts -->
+  <text class="looptext" x="588" y="254">↻ errors back to the model,</text>
+  <text class="looptext" x="588" y="270">up to 2 repair rounds</text>
+  <text class="looptext" x="774" y="254">↻ review: accept, reject, split;</text>
+  <text class="looptext" x="774" y="270">only accepted entries are built</text>
+
+  <!-- gold set feeds the extraction prompt and its score -->
+  <path class="flow" d="M291,242 L291,306 L663,306 L663,282" stroke-dasharray="2 3" marker-end="url(#arrow)"/>
+  <text class="looptext" x="302" y="298" style="fill:#6b6257">gold set: the prompt's worked example, and the yardstick</text>
+</svg>

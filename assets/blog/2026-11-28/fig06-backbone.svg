@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3d3a35"/>
+    </marker>
+    <marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a39a8e"/>
+    </marker>
+    <style>
+      .box { stroke: #3d3a35; stroke-width: 1.4; }
+      .ghost { fill: #ffffff; stroke: #a39a8e; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .label { font-size: 10.5px; font-weight: bold; letter-spacing: 0.8px; }
+      .name { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; fill: #24211d; }
+      .prop { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #5c554b; }
+      .gname { font-family: Georgia, 'Times New Roman', serif; font-size: 14px; fill: #8a8175; }
+      .edge { stroke: #3d3a35; stroke-width: 1.4; fill: none; }
+      .gedge { stroke: #a39a8e; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+      .etext { font-size: 11px; font-weight: bold; fill: #3d3a35; letter-spacing: 0.5px; }
+      .getext { font-size: 11px; fill: #a39a8e; letter-spacing: 0.5px; }
+      .legend { font-size: 12px; fill: #3d3a35; }
+      .head { font-family: Georgia, 'Times New Roman', serif; font-size: 13px; font-style: italic; fill: #6b6257; }
+    </style>
+  </defs>
+  <rect width="960" height="470" fill="#ffffff"/>
+
+  <!-- legend -->
+  <g transform="translate(24,22)">
+    <line x1="0" y1="6" x2="28" y2="6" class="edge"/><text class="legend" x="36" y="10">backbone, built by code in Stage 3</text>
+    <line x1="290" y1="6" x2="318" y2="6" class="gedge"/><text class="legend" x="326" y="10">attached later by extraction (Stage 4) and resolution (Stage 5)</text>
+  </g>
+
+  <!-- Source: casebook -->
+  <g transform="translate(40,60)">
+    <rect class="box" width="210" height="62" rx="6" fill="#efe9df"/>
+    <text class="label" x="12" y="19" fill="#6b6257">SOURCE</text>
+    <text class="name" x="12" y="40">The casebook</text>
+    <text class="prop" x="12" y="55">date: 19 Nov 1885</text>
+  </g>
+  <!-- Source: The Times -->
+  <g transform="translate(700,60)">
+    <rect class="box" width="220" height="62" rx="6" fill="#efe9df"/>
+    <text class="label" x="12" y="19" fill="#6b6257">SOURCE</text>
+    <text class="name" x="12" y="40">The Times</text>
+    <text class="prop" x="12" y="55">issue 31 405, 19 Nov 1885</text>
+  </g>
+
+  <!-- Lead: 63 NW -->
+  <g transform="translate(40,180)">
+    <rect class="box" width="210" height="62" rx="6" fill="#e6eef5"/>
+    <text class="label" x="12" y="19" fill="#41607a">LEAD</text>
+    <text class="name" x="12" y="40">63 NW</text>
+    <text class="prop" x="12" y="55">pages 12-13, 1 paragraph</text>
+  </g>
+  <!-- Address: 63 NW -->
+  <g transform="translate(370,170)">
+    <rect class="box" width="250" height="82" rx="6" fill="#e8f1ea"/>
+    <text class="label" x="12" y="19" fill="#3f7a52">ADDRESS</text>
+    <text class="name" x="12" y="40">63 NW</text>
+    <text class="prop" x="12" y="56">x 202.5, y 486.1 on the map</text>
+    <text class="prop" x="12" y="71">near Half Moon St, Clarges St</text>
+  </g>
+  <!-- Passage: newspaper item -->
+  <g transform="translate(700,180)">
+    <rect class="box" width="220" height="62" rx="6" fill="#f5efe3"/>
+    <text class="label" x="12" y="19" fill="#8a6d2f">PARAGRAPH</text>
+    <text class="name" x="12" y="40">s8.i5#p1</text>
+    <text class="prop" x="12" y="55">a news item, paragraph 1</text>
+  </g>
+
+  <!-- Passage: 63 NW#p1 -->
+  <g transform="translate(40,300)">
+    <rect class="box" width="210" height="62" rx="6" fill="#f5efe3"/>
+    <text class="label" x="12" y="19" fill="#8a6d2f">PARAGRAPH</text>
+    <text class="name" x="12" y="40">63 NW#p1</text>
+    <text class="prop" x="12" y="55">"An old man with a monocle…"</text>
+  </g>
+
+  <!-- backbone edges -->
+  <path class="edge" d="M145,180 L145,124" marker-end="url(#a)"/>
+  <text class="etext" x="153" y="157">PART OF</text>
+  <path class="edge" d="M145,300 L145,244" marker-end="url(#a)"/>
+  <text class="etext" x="153" y="277">PART OF</text>
+  <path class="edge" d="M250,211 L368,211" marker-end="url(#a)"/>
+  <text class="etext" x="300" y="203">AT</text>
+  <path class="edge" d="M810,180 L810,124" marker-end="url(#a)"/>
+  <text class="etext" x="818" y="157">PART OF</text>
+
+  <!-- attached later: extracted nodes -->
+  <g transform="translate(40,400)">
+    <rect class="ghost" width="210" height="44" rx="6"/>
+    <text class="getext" x="12" y="17" style="font-weight:bold">PERSON</text>
+    <text class="gname" x="12" y="35">old man with a monocle</text>
+  </g>
+  <g transform="translate(290,400)">
+    <rect class="ghost" width="250" height="44" rx="6"/>
+    <text class="getext" x="12" y="17" style="font-weight:bold">EVENT</text>
+    <text class="gname" x="12" y="35">Police questioned the old man</text>
+  </g>
+  <g transform="translate(410,300)">
+    <rect class="ghost" width="210" height="44" rx="6"/>
+    <text class="getext" x="12" y="17" style="font-weight:bold">PLACE</text>
+    <text class="gname" x="12" y="35">the house at 63 NW</text>
+  </g>
+  <g transform="translate(580,400)">
+    <rect class="ghost" width="250" height="44" rx="6"/>
+    <text class="getext" x="12" y="17" style="font-weight:bold">CLAIM</text>
+    <text class="gname" x="12" y="35">"The police have already asked me"</text>
+  </g>
+
+  <path class="gedge" d="M145,400 L145,364" marker-end="url(#af)"/>
+  <text class="getext" x="153" y="387">MENTIONED IN</text>
+  <path class="gedge" d="M310,400 C310,370 290,350 252,342" marker-end="url(#af)"/>
+  <text class="getext" x="318" y="388">MENTIONED IN</text>
+  <path class="gedge" d="M515,300 L515,254" marker-end="url(#af)"/>
+  <text class="getext" x="523" y="281">AT</text>
+  <path class="gedge" d="M600,400 C600,366 420,358 252,352" marker-end="url(#af)"/>
+  <text class="getext" x="608" y="388">SUPPORTED BY</text>
+</svg>
